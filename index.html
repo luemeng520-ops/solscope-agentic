@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolScope Agentic — Open Agentic Solana Security Auditor</title>
+  <meta name="description" content="Browser-native Open Agentic Website that audits Solana SPL & Token-2022 tokens live for rug vectors, compares liquidity, and manages your local watchlist.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge-pill">Open Agentic Web · MVP Profile 0.3</span>
+        <h1>SolScope Agentic</h1>
+        <p class="subtitle">Live browser-native Solana SPL &amp; Token-2022 security auditor with pluggable BYOK multi-agent analysis and peer trust checks via <a href="https://montbaga.github.io/agent-customs/" target="_blank" rel="noopener noreferrer">Agent Customs</a>.</p>
+      </div>
+      <div class="header-meta">
+        <span>Zero backend</span>
+        <span>Zero wallet custody</span>
+        <span>CORS-open RPC</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="card" aria-labelledby="auditor-heading">
+      <h2 id="auditor-heading">Live Solana Token Auditor</h2>
+      <p class="muted">Inspect mint/freeze authorities, Token-2022 extensions, regulated issuer context, and top Solana DEX liquidity directly from your browser.</p>
+      <form id="audit-form" class="audit-form">
+        <input id="token-input" type="text" placeholder="Symbol (e.g. PYUSD, BONK, USDC) or Solana mint address" autocomplete="off" required>
+        <button type="submit" class="btn-primary">Audit Token</button>
+      </form>
+      <div id="quick-pills" class="quick-pills" aria-label="Quick audit tokens"></div>
+      <p id="audit-status" class="status-line" role="status">Ready. Pick a token or paste a Solana mint address.</p>
+      <div id="audit-result" class="audit-result"></div>
+      <div id="compare-result" class="compare-result"></div>
+    </section>
+
+    <section class="card" aria-labelledby="watchlist-heading">
+      <div class="watchlist-header">
+        <div>
+          <h2 id="watchlist-heading">Local Watchlist</h2>
+          <p class="muted">Stored only in your browser. Clearing the entire list asks for explicit confirmation.</p>
+        </div>
+        <span id="watchlist-version" class="version-pill">v0 · 0 token(s)</span>
+      </div>
+      <form id="watch-form" class="watch-form">
+        <input id="watch-input" type="text" placeholder="Token symbol or mint" autocomplete="off" required>
+        <input id="watch-score" type="number" min="0" max="100" value="70" title="Alert score threshold (0-100)">
+        <input id="watch-note" type="text" maxlength="120" placeholder="Optional note">
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+      <p id="watch-status" class="status-line" role="status"></p>
+      <ul id="watchlist-items" class="watchlist-items"></ul>
+      <div class="watchlist-actions">
+        <button id="clear-watchlist-btn" type="button" class="btn-danger" disabled>Clear Watchlist</button>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask SolScope Agentic</h2>
+      <p>Audit Solana tokens live, compare 2–4 tokens side by side, update your watchlist, or ask Agent Customs to inspect another agentic website before running it.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Public read actions are shared through the cross-origin action bridge; your local watchlist stays in your browser.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <p>SolScope Agentic is open-source read-only research tooling. It never connects wallets, executes swaps, or provides financial advice. Live data via Solana public RPC &amp; DexScreener.</p>
+  </footer>
+</body>
+</html>

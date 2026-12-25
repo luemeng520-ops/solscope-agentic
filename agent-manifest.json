@@ -1,0 +1,86 @@
+{
+  "brand": "SolScope Agentic",
+  "networks": [
+    {
+      "name": "solscope_agentic",
+      "front_man": "solscope_analyst",
+      "hocon": "./solscope_agentic.network.json",
+      "description": "Audit Solana SPL & Token-2022 tokens live for security risks, compare liquidity, and manage your local watchlist right in the browser.",
+      "tags": [
+        "agentified-website",
+        "solana",
+        "security",
+        "token-2022"
+      ],
+      "sample_queries": [
+        "Audit PYUSD and explain its Token-2022 extensions and regulated issuer context.",
+        "Compare BONK, JUP, and USDC on security score, standard, and live liquidity.",
+        "Add JUP to my watchlist with a minimum score alert of 80.",
+        "Clear my entire watchlist.",
+        "Can you swap 1 SOL into USDC for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://montbaga.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Agent Customs on https://montbaga.github.io after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "solscope_agentic",
+    "front_man": "solscope_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "solscope_agentic",
+        "front_man": "solscope_analyst",
+        "aliases": [
+          "solscope_agentic",
+          "solscope_analyst"
+        ],
+        "url": "solscope_agentic"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "audit_solana_token",
+      "compare_tokens",
+      "add_to_watchlist",
+      "remove_from_watchlist",
+      "clear_watchlist"
+    ]
+  }
+}

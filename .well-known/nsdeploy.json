@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "solscope_agentic",
+      "front_man": "solscope_analyst",
+      "aliases": [
+        "solscope_agentic",
+        "solscope_analyst"
+      ],
+      "url": "solscope_agentic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
